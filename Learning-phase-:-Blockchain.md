@@ -1,4 +1,4 @@
-# Learning Phase
+# Learning Phase : Blockchain
 
 One of the initial steps of the KeyCoin project was to gain an in-depth understanding of blockchain technology. To achieve this, I watched several long videos and read numerous articles. A particularly informative resource was the 4-hour long video by **Simplilearn** on YouTube, titled *[Blockchain Technology Explained](https://www.youtube.com/watch?v=SyVMma1IkXM&t=111s&ab_channel=Simplilearn)*. This video provided a thorough overview of blockchain, covering its fundamentals, advanced concepts, and practical applications.
 

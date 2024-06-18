@@ -17,7 +17,7 @@ If you don’t already have Node.js and npm installed, you can download and inst
 
 ```bash
 node -v
-npm -v
+npm -v```
 
 ### Step 2: Install Truffle and Ganache
 

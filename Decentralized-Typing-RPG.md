@@ -20,7 +20,12 @@ The code snippet provided under `2_deploy_contracts.js` is a migration script us
 
 ```bash
 
-ouioui
+const PlayerProgress = artifacts.require("PlayerProgress");
+
+module.exports = function(deployer) {
+    deployer.deploy(PlayerProgress);
+};
+
 ```
 
 #### Solidity

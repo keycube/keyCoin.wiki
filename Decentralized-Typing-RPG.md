@@ -168,5 +168,76 @@ To interact with your local blockchain running on Ganache using MetaMask, follow
 4. **Verify the Imported Account:**  
    You should now see the imported account in MetaMask with its corresponding balance from Ganache.
 
+# Link the solidity contract and the javascript file
+
+## Step 1: Write a solidity contract here is the one I used:
+
+```bash
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract PlayerProgress {
+    struct Player {
+        string name;
+        uint health;
+        uint x;
+        uint y;
+        string[] completedQuests;
+        bool[] enemiesDefeated;
+    }
+
+    mapping(address => Player) private players;
+
+    function saveProgress(string memory playerName, uint health, uint x, uint y, string[] memory completedQuests, bool[] memory enemiesDefeated) public {
+        players[msg.sender] = Player(playerName, health, x, y, completedQuests, enemiesDefeated);
+    }
+
+    function getPlayerProgress(address playerAddress) public view returns (string memory, uint, uint, uint, string[] memory, bool[] memory) {
+        Player memory player = players[playerAddress];
+        return (player.name, player.health, player.x, player.y, player.completedQuests, player.enemiesDefeated);
+    }
+}
+
+```
+
+
+This smart contract allows us to save and retrieve player progress data. The saveProgress function records the player's current state, while the getPlayerProgress function retrieves it.
+
+## Step 2: Compiling the contract with truffle
+
+Once the contract is written, the next step is to compile it using Truffle. This process will generate necessary files, including the ABI (Application Binary Interface) and the contract address, which are crucial for interacting with the smart contract from your frontend.
+
+1. **Compile the contract:**
+
+Run the following command in your terminal to compile the smart contract:
+
+```bash 
+truffle compile
+```
+
+This will compile the Solidity code and create a JSON file for each contract inside the build/contracts directory. This JSON file contains the ABI and other important information.
+
+2. **Deploy the Contract:**
+
+After compiling, deploy the contract to your local blockchain using Ganache:
+
+```bash 
+truffle migrate
+```
+
+This command will deploy your contract to the network and output the contract address. The contract address and ABI are necessary to interact with the contract from your frontend (JavaScript code).
+
+3. **Retrieve the ABI and Contract Address:**
+
+- Open the JSON file corresponding to your contract in the build/contracts directory.
+- Copy the ABI and contract address from the JSON file.
+- Paste these values into your script.js file for use in interacting with the smart contract.
+
+```javascript 
+const contractABI = /* ABI from JSON file */; const contractAddress = 'Your Contract Address Here'; 
+```
+
+This process links the Solidity smart contract to your JavaScript code, enabling you to save and load player progress on the blockchain.
+
 
 

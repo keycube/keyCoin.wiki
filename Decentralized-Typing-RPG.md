@@ -113,4 +113,60 @@ This command will compile the contracts in the `contracts/` directory, and the c
 
 Your Truffle project is now set up and ready to deploy contracts on your local Ganache blockchain.
 
+# Linking MetaMask to Ganache
+
+To interact with your local blockchain running on Ganache using MetaMask, follow these steps:
+
+## Step 1: Install MetaMask
+
+1. **Install MetaMask Extension:**  
+   If you haven't already, install the MetaMask extension in your browser from the [official MetaMask website](https://metamask.io/).
+
+2. **Create a MetaMask Account:**  
+   After installation, open MetaMask and follow the instructions to create a new wallet. Make sure to securely store your seed phrase as this is your backup to recover the wallet.
+
+## Step 2: Configure MetaMask to Use Ganache
+
+1. **Open MetaMask:**  
+   Click on the MetaMask icon in your browser's toolbar.
+
+2. **Add a New Network:**  
+   - Click on the account icon in the top right corner of MetaMask.
+   - Select **Settings** from the dropdown menu.
+   - Navigate to **Networks** and click on **Add Network**.
+
+3. **Enter the Ganache Network Details:**
+   - **Network Name:** Ganache  
+     This is just a name to help you remember which network this is.
+   - **New RPC URL:** `http://127.0.0.1:7545`  
+     This is the RPC server address provided by Ganache.
+   - **Chain ID:** `1337`  
+     This is typically the default for Ganache. Check your Ganache settings to confirm.
+   - **Currency Symbol:** ETH  
+     This indicates the currency used in the network.
+   - **Block Explorer URL:** (Leave this empty)
+
+4. **Save the Network:**  
+   Click **Save** to add the new network to MetaMask. You should now see "Ganache" as an available network.
+
+## Step 3: Import Accounts from Ganache to MetaMask
+
+1. **Open Ganache:**  
+   Start Ganache and ensure your local blockchain is running.
+
+2. **Copy a Private Key:**  
+   - In Ganache, click on the key icon next to one of the accounts to reveal its private key.
+   - Click **Copy** to copy the private key to your clipboard.
+
+3. **Import the Account into MetaMask:**  
+   - Open MetaMask and ensure you are connected to the "Ganache" network you added earlier.
+   - Click on the account icon in the top right corner of MetaMask.
+   - Select **Import Account** from the dropdown menu.
+   - Paste the private key you copied from Ganache into the input field.
+   - Click **Import**.
+
+4. **Verify the Imported Account:**  
+   You should now see the imported account in MetaMask with its corresponding balance from Ganache.
+
+
 

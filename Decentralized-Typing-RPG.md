@@ -54,18 +54,18 @@ In this section, we'll guide you through setting up a new Truffle project, confi
 
 First, navigate to the directory where you want to create your Truffle project and run the following command:
 
-\```bash
+```bash
 truffle init
-\```
+```
 
 This command initializes a new Truffle project by creating the following structure:
 
-\```
+```
 ├── contracts/            // Directory for Solidity contracts
 ├── migrations/           // Directory for deployment scripts
 ├── test/                 // Directory for test scripts
 └── truffle-config.js     // Truffle configuration file
-\```
+```
 
 By default, the `contracts/` and `migrations/` directories will be empty. The `truffle-config.js` file is critical as it defines how Truffle interacts with different networks, including your local Ganache instance.
 
@@ -73,7 +73,7 @@ By default, the `contracts/` and `migrations/` directories will be empty. The `t
 
 Open the `truffle-config.js` file in your preferred code editor. You'll need to configure it to connect to your local Ganache instance. Add the following configuration under the `networks` section:
 
-\```javascript
+```javascript
 module.exports = {
   networks: {
     development: {
@@ -84,7 +84,7 @@ module.exports = {
   },
   // Additional configurations like compilers can be added here...
 };
-\```
+```
 
 This configuration tells Truffle to use the local blockchain provided by Ganache, running on `localhost` at port `8545`.
 
@@ -105,9 +105,9 @@ Next, launch Ganache. If you're using the GUI version:
 
 Now that your project is configured and Ganache is running, you can compile your contracts with Truffle. In your terminal, run:
 
-\```bash
+```bash
 truffle compile
-\```
+```
 
 This command will compile the contracts in the `contracts/` directory, and the compiled files will be placed in the `build/contracts` directory.
 
